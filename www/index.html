@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small Device Web Control Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <p class="eyebrow">BusyBox Linux / lighttpd / PHP / C</p>
+    <h1>Small Device Control</h1>
+    <p class="lead">Ajaxポーリングで、C製コンソールプログラムの模擬装置状態を操作します。</p>
+
+    <section id="statusCard" class="status-card" aria-live="polite">
+      <div>
+        <span class="label">装置状態</span>
+        <strong id="running" class="value">確認中</strong>
+      </div>
+      <div>
+        <span class="label">出力レベル（装置が返した値）</span>
+        <strong><span id="level" class="value">--</span> %</strong>
+      </div>
+      <div>
+        <span class="label">装置側の更新時刻</span>
+        <strong id="updatedAt" class="value small">--</strong>
+      </div>
+    </section>
+    <p class="fetch-line">
+      <span class="busy-tag">適用中</span>
+      <span class="stale-tag">この値は現在値ではない可能性があります</span>
+      最後に状態を取得できたのは <span id="fetchedAt">未取得</span>
+    </p>
+
+    <section class="controls">
+      <div class="button-row">
+        <button type="button" data-action="start">START</button>
+        <button type="button" data-action="stop" class="secondary">STOP</button>
+      </div>
+      <label for="levelInput">出力レベル（0～100・これから送る値）</label>
+      <div class="level-row">
+        <input id="levelInput" type="number" min="0" max="100" value="0">
+        <button id="applyLevel" type="button">適用</button>
+      </div>
+    </section>
+
+    <p id="message" class="message">状態を取得しています。</p>
+    <p class="warning">教材用です。認証・TLS・CSRF対策を含まないため、インターネットへ公開しないでください。</p>
+  </main>
+
+  <script src="vendor/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
