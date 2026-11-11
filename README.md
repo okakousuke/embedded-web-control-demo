@@ -1,5 +1,7 @@
 # Small Device Web Control Demo
 
+[![PayPalで開発を支援する](https://img.shields.io/badge/PayPal-Donate-0070BA?logo=paypal&logoColor=white&style=for-the-badge)](https://paypal.me/okako1124)
+
 小型の組み込みLinux装置へ載せるWeb UIの最小サンプルです。
 
 ブラウザのjQuery／AjaxからPHP APIへ要求を送り、PHPの`exec()`がC製コンソールプログラム`device_ctl`を呼びます。実ハードウェアの代わりに、`/tmp`の状態ファイルを模擬装置として使います。
